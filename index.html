@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dell Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Dell Inventory Management System</h1>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2 id="totalProducts">0</h2>
+            <p>Total Products</p>
+        </div>
+
+        <div class="card">
+            <h2 id="availableProducts">0</h2>
+            <p>Available Products</p>
+        </div>
+
+        <div class="card">
+            <h2 id="outOfStockProducts">0</h2>
+            <p>Out Of Stock</p>
+        </div>
+
+    </div>
+
+    <!-- Add Product -->
+
+    <div class="section">
+
+        <h3>Add Product</h3>
+
+        <input
+            type="text"
+            id="addProductInput"
+            placeholder="Enter Dell Product Name"
+        >
+
+        <button onclick="addProduct()">
+            Add Product
+        </button>
+
+    </div>
+
+    <!-- Update Product -->
+
+    <div class="section">
+
+        <h3>Update Product</h3>
+
+        <input
+            type="text"
+            id="oldProductInput"
+            placeholder="Existing Product Name"
+        >
+
+        <input
+            type="text"
+            id="newProductInput"
+            placeholder="New Product Name"
+        >
+
+        <button onclick="updateProduct()">
+            Update Product
+        </button>
+
+    </div>
+
+    <!-- Remove Product -->
+
+    <div class="section">
+
+        <h3>Remove Product</h3>
+
+        <select id="removeProductSelect"></select>
+
+        <button onclick="removeProduct()">
+            Remove Product
+        </button>
+
+    </div>
+
+    <!-- Check Availability -->
+
+    <div class="section">
+
+        <h3>Check Availability</h3>
+
+        <input
+            type="text"
+            id="checkProductInput"
+            placeholder="Enter Product Name"
+        >
+
+        <button onclick="checkAvailability()">
+            Check Stock
+        </button>
+
+        <p id="availabilityResult"></p>
+
+    </div>
+
+    <!-- Search Inventory -->
+
+    <div class="section">
+
+        <h3>Search Inventory</h3>
+
+        <input
+            type="text"
+            id="searchInput"
+            list="productSuggestions"
+            placeholder="Search Dell Product..."
+            onkeyup="searchInventory()"
+        >
+
+        <datalist id="productSuggestions"></datalist>
+
+    </div>
+
+    <!-- Inventory List -->
+
+    <div class="inventory-box">
+
+        <h3>Current Inventory</h3>
+
+        <ul id="inventoryList"></ul>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
